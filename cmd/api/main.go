@@ -16,10 +16,15 @@ func main() {
 	// Load configuration
 	cfg := config.NewConfig()
 
-	// Initialize dependencies
+	// Initialize dependencies - User
 	userRepo := repository.NewInMemoryUserRepository()
 	userUseCase := usecase.NewUserUseCase(userRepo)
 	userHandler := interfaces.NewUserHandler(userUseCase)
+
+	// Initialize dependencies - Product
+	productRepo := repository.NewInMemoryProductRepository()
+	productUseCase := usecase.NewProductUseCase(productRepo)
+	productHandler := interfaces.NewProductHandler(productUseCase)
 
 	// Initialize Gin router
 	router := gin.Default()
@@ -37,6 +42,16 @@ func main() {
 		usersGroup.GET("", userHandler.ListUsers)            // List all users
 		usersGroup.GET("/:id", userHandler.GetUser)          // Get user by ID
 		usersGroup.DELETE("/:id", userHandler.DeleteUser)    // Delete user
+	}
+
+	// Product endpoints
+	productsGroup := router.Group("/products")
+	{
+		productsGroup.POST("", productHandler.CreateProduct)           // Create product
+		productsGroup.GET("", productHandler.ListProducts)            // List all products
+		productsGroup.GET("/:id", productHandler.GetProduct)          // Get product by ID
+		productsGroup.PUT("/:id", productHandler.UpdateProduct)       // Update product
+		productsGroup.DELETE("/:id", productHandler.DeleteProduct)    // Delete product
 	}
 
 	// Start server
