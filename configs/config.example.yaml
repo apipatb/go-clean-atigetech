@@ -1,0 +1,22 @@
+app:
+  name: go-clean-atigetech
+  version: 1.0.0
+  env: development
+
+server:
+  port: 8080
+  host: localhost
+  timeout: 30s
+
+database:
+  driver: postgres
+  host: localhost
+  port: 5432
+  user: postgres
+  password: password
+  name: go_clean_atigetech
+  ssl_mode: disable
+
+log:
+  level: info
+  format: json
